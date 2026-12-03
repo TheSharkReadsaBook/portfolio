@@ -1,226 +1,603 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오</title>
-<script>
-/* ------------------------------------------------------------------
-   여기부터 "내용 끝" 표시까지만 고칩니다.
-   - 따옴표(" ") 안의 글자만 바꿉니다. 따옴표, 쉼표, 괄호는 그대로 둡니다.
-   - 항목을 늘리려면 { ... }, 한 덩어리를 복사해서 바로 아래에 붙입니다.
-   - 항목을 줄이려면 { ... }, 한 덩어리를 통째로 지웁니다.
-   - 고친 뒤 저장하고 브라우저에서 새로고침하면 바로 반영됩니다.
-   - 화면이 하얗게 비면 따옴표나 쉼표가 빠진 곳이 있는지 확인합니다.
------------------------------------------------------------------- */
-const 내용 = {
-  // 강조색. 비워 두면 시안의 기본 색을 씁니다. 예: "#1f4fd8"
-  강조색: "",
-
-  이름: "홍길동",
-  영문이름: "Gildong Hong",
-  직함: "안양대학교 통계데이터사이언스학과",
-  // 한 줄 소개는 짧은 한 문장. 예: "질문에서 시작해, 숫자로 답합니다."
-  한줄소개: "나를 나타내는 짧은 한 문장을 적습니다.",
-  // 분야는 가운뎃점으로 나열. 예: "데이터 분석가 지망 · 수요 예측, 회귀분석 · R, Python, SQL"
-  분야: "지원 직무 · 주력 분야 · 주요 도구",
-  소개글: "관심 분야, 주로 다뤄 본 자료, 지원하려는 직무를 두세 문장으로 적습니다.",
-  // 사진 파일을 이 HTML 파일과 같은 폴더에 두고 파일 이름을 적습니다. 비워 두면 이름 첫 글자가 나옵니다.
-  사진: "",
-
-  // 프로젝트 수, 수상, 자격증, 전공 학점, 현장실습 중 세 가지. 두 가지만 써도 됩니다.
-  숫자: [
-    { 값: "4건", 설명: "분석 프로젝트" },
-    { 값: "장려상", 설명: "경진대회 이름" },
-    { 값: "ADsP", 설명: "자격증 이름" }
-  ],
-
-  프로젝트제목: "프로젝트",
-  프로젝트: [
-    {
-      제목: "캡스톤 프로젝트 제목",
-      구분: "캡스톤디자인",
-      기간: "2026.9 – 2026.12",
-      요약: "무엇을 예측하거나 밝히려 했는지 한 줄로 적습니다.",
-      세부: [
-        ["문제", "누구의 어떤 결정을 돕기 위한 분석인지 적습니다."],
-        ["자료", "출처, 기간, 행과 열의 수를 적습니다."],
-        ["방법", "전처리, 사용한 모형, 평가 지표를 적습니다."],
-        ["결과", "숫자로 적습니다. 예: 검증 자료 정확도 0.87, 기준 모형 대비 9%p 향상"],
-        ["내 역할", "팀에서 직접 맡은 일을 적습니다."]
-      ],
-      링크: "",
-      링크이름: "보고서 보기"
-    },
-    {
-      제목: "수업 과제 또는 개인 프로젝트 제목",
-      구분: "수업 과제",
-      기간: "2026.3 – 2026.6",
-      요약: "무엇을 예측하거나 밝히려 했는지 한 줄로 적습니다.",
-      세부: [
-        ["문제", "누구의 어떤 결정을 돕기 위한 분석인지 적습니다."],
-        ["자료", "출처, 기간, 행과 열의 수를 적습니다."],
-        ["방법", "전처리, 사용한 모형, 평가 지표를 적습니다."],
-        ["결과", "숫자로 적습니다."],
-        ["내 역할", "직접 맡은 일을 적습니다."]
-      ],
-      링크: "",
-      링크이름: "코드 보기"
-    },
-    {
-      제목: "경진대회 또는 공모전 참가작 제목",
-      구분: "경진대회",
-      기간: "2025.9 – 2025.11",
-      요약: "무엇을 예측하거나 밝히려 했는지 한 줄로 적습니다.",
-      세부: [
-        ["문제", "대회 과제를 적습니다."],
-        ["자료", "출처, 기간, 행과 열의 수를 적습니다."],
-        ["방법", "전처리, 사용한 모형, 평가 지표를 적습니다."],
-        ["결과", "순위나 점수를 적습니다."],
-        ["내 역할", "직접 맡은 일을 적습니다."]
-      ],
-      링크: "",
-      링크이름: "코드 보기"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | Statistics Portfolio</title>
+  <meta name="description" content="통계학 전공 홍길동의 연구·분석 포트폴리오" />
+  <style>
+    :root {
+      --bg: #f8f8f5;
+      --surface: #ffffff;
+      --text: #1d1f21;
+      --muted: #64676b;
+      --line: #e3e2dc;
+      --accent: #0f6e6e;
+      --accent-soft: #e2f1ef;
+      --radius: 14px;
+      --max: 1040px;
+      --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
     }
-  ],
+    [data-theme="dark"] {
+      --bg: #111315;
+      --surface: #1a1d20;
+      --text: #eef0f1;
+      --muted: #9ea3a8;
+      --line: #2b2f33;
+      --accent: #4fc1b8;
+      --accent-soft: #17302e;
+    }
 
-  역량제목: "분석 도구",
-  역량: [
-    { 이름: "언어", 항목: ["R", "Python", "SQL"] },
-    { 이름: "분석 방법", 항목: ["회귀분석", "분류와 군집화", "시계열 분석"] },
-    { 이름: "도구", 항목: ["Jupyter", "RStudio", "Excel", "Git"] }
-  ],
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.75; word-break: keep-all;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), 100% - 48px); margin-inline: auto; }
 
-  이력제목: "학력·수상·활동",
-  이력: [
-    { 기간: "2023.3 – 2027.2", 제목: "통계데이터사이언스학과 학사", 기관: "안양대학교", 설명: "주요 수강 과목을 적습니다." },
-    { 기간: "2026.11", 제목: "수상 이름", 기관: "주최 기관", 설명: "어떤 작품으로 받았는지 적습니다." },
-    { 기간: "2025.3 – 2025.12", 제목: "동아리·대외활동 이름", 기관: "소속", 설명: "맡은 역할을 적습니다." },
-    { 기간: "2025.8", 제목: "자격증 이름", 기관: "발급 기관", 설명: "" }
-  ],
+    /* 아직 채워야 할 부분 표시 — 완성 후 이 규칙을 지우거나 background를 transparent로 */
+    .fill { background: #fff3b0; color: #6b5200; border-radius: 4px; padding: 0 4px; }
+    [data-theme="dark"] .fill { background: #4a3f10; color: #ffe27a; }
 
-  // 주소가 없는 항목은 { ... }, 한 덩어리를 통째로 지웁니다.
-  연락처: [
-    { 이름: "이메일", 표시: "name@example.com", 주소: "mailto:name@example.com" },
-    { 이름: "GitHub", 표시: "github.com/아이디", 주소: "https://github.com/" }
-  ]
-};
-/* ------------------------------ 내용 끝 ------------------------------ */
-</script>
-<style>
-:root { --accent: #c2410c; --bg: #ffffff; --side: #f4f1ec; --ink: #20201e; --sub: #6f6a62; --line: #e2ddd4; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.7; word-break: keep-all;
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 16px; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.layout { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
-aside { background: var(--side); padding: 48px 36px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--line); }
-.photo { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; display: block; }
-.photo-empty { display: flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-size: 48px; font-weight: 700; }
-h1 { font-size: 34px; line-height: 1.2; margin: 22px 0 2px; letter-spacing: -.02em; }
-.en { color: var(--sub); margin: 0 0 12px; font-size: 15px; }
-.role { font-weight: 700; color: var(--accent); margin: 0 0 16px; font-size: 14.5px; }
-.lead { margin: 0 0 10px; font-weight: 600; }
-.field { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
-.intro { margin: 0; color: var(--sub); font-size: 14.5px; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 26px 0; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stats b { display: block; font-size: 19px; color: var(--accent); line-height: 1.3; }
-.stats span { font-size: 12px; color: var(--sub); line-height: 1.4; display: block; }
-aside h2 { font-size: 12px; letter-spacing: .12em; color: var(--sub); margin: 0 0 10px; }
-.contact { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-.contact li { display: flex; gap: 10px; padding: 3px 0; }
-.c-name { color: var(--sub); width: 68px; flex: none; }
-.contact a { overflow-wrap: anywhere; }
-main { padding: 56px 64px 80px; max-width: 900px; }
-section { margin-bottom: 64px; }
-main h2 { font-size: 26px; margin: 0 0 28px; letter-spacing: -.02em; }
-main h2 i { font-style: normal; color: var(--accent); font-size: 14px; letter-spacing: .1em; display: block; }
-.line { position: relative; margin-left: 132px; padding-left: 32px; border-left: 2px solid var(--line); }
-.stop { position: relative; padding: 0 0 32px; }
-.stop:last-child { padding-bottom: 4px; }
-.stop::before { content: ""; position: absolute; left: -40px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-.when { position: absolute; left: -172px; top: 2px; width: 120px; text-align: right; font-size: 13.5px; color: var(--sub); font-variant-numeric: tabular-nums; line-height: 1.5; }
-.tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
-.stop h3 { font-size: 18px; line-height: 1.45; margin: 0 0 6px; }
-.stop p { margin: 0 0 8px; }
-.stop .org { color: var(--sub); font-size: 14.5px; margin: 0; }
-.detail { display: grid; grid-template-columns: 70px 1fr; gap: 3px 12px; margin: 10px 0; font-size: 14.5px; background: var(--side); border-radius: 8px; padding: 12px 16px; }
-.detail dt { color: var(--sub); }
-.detail dd { margin: 0; }
-.more { font-size: 14px; font-weight: 700; }
-.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-.group h3 { font-size: 16px; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
-.group ul { margin: 0; padding: 0; list-style: none; font-size: 15px; }
-.group li { padding: 3px 0; }
-@media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
-  aside { position: static; height: auto; padding: 36px 24px; border-right: 0; }
-  main { padding: 40px 24px 60px; }
-  .line { margin-left: 8px; padding-left: 24px; }
-  .stop::before { left: -32px; }
-  .when { position: static; width: auto; text-align: left; margin-bottom: 2px; }
-}
-</style>
+    /* ===== 헤더 ===== */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
+    .nav-links a { font-size: .93rem; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .icon-btn {
+      background: none; border: 1px solid var(--line); color: var(--text);
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+    }
+    .menu-btn { display: none; }
+
+    section { padding: 100px 0; }
+    .eyebrow { color: var(--accent); font-weight: 700; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+    h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3.2vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 36px; }
+
+    /* ===== 히어로 ===== */
+    .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; padding: 60px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.25; letter-spacing: -0.03em; margin-bottom: 22px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin-bottom: 30px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: .93rem;
+      border: 1px solid var(--line); background: var(--surface); transition: transform .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 히어로 오른쪽: 회귀선 일러스트 */
+    .plot { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+    .plot svg { width: 100%; height: auto; display: block; }
+    .plot-cap { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 8px; font-family: ui-monospace, Menlo, monospace; }
+
+    /* ===== 소개 ===== */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 1.03rem; }
+    .about-text strong { color: var(--text); }
+    .interests { display: grid; gap: 12px; align-content: start; }
+    .interest { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .interest b { display: block; margin-bottom: 2px; }
+    .interest span { color: var(--muted); font-size: .9rem; }
+
+    /* ===== 프로젝트 ===== */
+    .projects { display: grid; gap: 22px; }
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px; display: grid; grid-template-columns: 70px 1fr; gap: 22px;
+    }
+    .p-num { font-family: var(--serif); font-size: 2.4rem; color: var(--accent); line-height: 1; }
+    .p-field { font-size: .8rem; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+    .award { display: inline-block; margin-left: 8px; background: #fff1d6; color: #8a5a00; padding: 2px 10px; border-radius: 999px; letter-spacing: 0; }
+    [data-theme="dark"] .award { background: #3d2f12; color: #ffcf73; }
+    .project h3 { font-size: 1.28rem; line-height: 1.45; margin: 4px 0 10px; }
+    .question { color: var(--muted); font-style: italic; margin-bottom: 16px; }
+    .meta { display: grid; grid-template-columns: 90px 1fr; gap: 6px 14px; font-size: .93rem; margin-bottom: 16px; }
+    .meta dt { color: var(--muted); font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { background: var(--accent-soft); color: var(--accent); padding: 4px 11px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+    details { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: .93rem; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+ "; }
+    details[open] summary::before { content: "− "; }
+    .detail-body { margin-top: 12px; color: var(--muted); font-size: .95rem; }
+    .detail-body h4 { color: var(--text); font-size: .95rem; margin: 14px 0 4px; }
+    .detail-body ul { padding-left: 18px; }
+    .p-links { display: flex; gap: 16px; margin-top: 16px; font-size: .9rem; font-weight: 600; }
+    .p-links a { color: var(--accent); }
+
+    /* ===== 방법론 & 도구 ===== */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .skill-card h3 { font-size: 1.05rem; margin-bottom: 14px; }
+
+    /* ===== 수상·자격 / 경력 ===== */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .list-title { font-size: 1.05rem; margin-bottom: 18px; }
+    .item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: none; }
+    .item-top { display: flex; justify-content: space-between; gap: 12px; }
+    .item b { font-size: 1rem; }
+    .item .date { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .item p { color: var(--muted); font-size: .9rem; }
+
+    /* ===== GitHub 저장소 ===== */
+    .gh-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .gh-head h2 { margin-bottom: 0; }
+    .repo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .repo {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: transform .2s, border-color .2s;
+    }
+    .repo:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .repo-name { font-weight: 700; color: var(--accent); word-break: break-all; }
+    .repo-desc { color: var(--muted); font-size: .9rem; flex: 1; }
+    .repo-meta { display: flex; gap: 14px; font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
+    .lang-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+    .gh-status { color: var(--muted); grid-column: 1 / -1; text-align: center; padding: 30px 0; }
+    .skeleton { height: 130px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface), var(--line), var(--surface)); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @media (max-width: 860px) { .repo-grid { grid-template-columns: 1fr; } }
+
+    /* ===== 연락처 ===== */
+    .contact-box { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 56px; text-align: center; }
+    .contact-box h2 { margin-bottom: 12px; }
+    .contact-box p { color: var(--muted); margin-bottom: 28px; }
+    .socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+    footer { padding: 36px 0; text-align: center; color: var(--muted); font-size: .86rem; border-top: 1px solid var(--line); }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .two-col { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; gap: 6px; padding: 24px; }
+      .meta { grid-template-columns: 1fr; gap: 0; }
+      .meta dd { margin-bottom: 8px; }
+      .contact-box { padding: 40px 22px; }
+      section { padding: 76px 0; }
+      .menu-btn { display: inline-block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        max-height: 0; overflow: hidden; transition: max-height .3s;
+      }
+      .nav-links.open { max-height: 420px; }
+      .nav-links li { width: 100%; text-align: center; padding: 13px 0; }
+    }
+  </style>
 </head>
 <body>
-<div id="page"></div>
-<script>
-// 아래는 화면을 그리는 부분입니다. 고치지 않아도 됩니다.
-const 글 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const 목록 = (a, f) => (a || []).map(f).join("");
-if (내용.강조색) document.documentElement.style.setProperty("--accent", 내용.강조색);
-document.title = 내용.이름 + " 포트폴리오";
-const 사진 = () => 내용.사진
-  ? `<img class="photo" src="${글(내용.사진)}" alt="${글(내용.이름)} 사진">`
-  : `<div class="photo photo-empty">${글((내용.이름 || "").slice(0, 1))}</div>`;
-const 분야 = () => 내용.분야 ? `<p class="field">${글(내용.분야)}</p>` : "";
-const 세부표 = p => (p.세부 && p.세부.length)
-  ? `<dl class="detail">${목록(p.세부, d => `<dt>${글(d[0])}</dt><dd>${글(d[1])}</dd>`)}</dl>` : "";
-const 링크 = p => p.링크
-  ? `<a class="more" href="${글(p.링크)}" target="_blank" rel="noopener">${글(p.링크이름 || "자세히 보기")} ↗</a>` : "";
-const 연락처 = () => 목록(내용.연락처, c =>
-  `<li><span class="c-name">${글(c.이름)}</span><a href="${글(c.주소)}" target="_blank" rel="noopener">${글(c.표시)}</a></li>`);
-document.getElementById("page").innerHTML = `
-<div class="layout">
-  <aside>
-    ${사진()}
-    <h1>${글(내용.이름)}</h1>
-    <p class="en">${글(내용.영문이름)}</p>
-    <p class="role">${글(내용.직함)}</p>
-    <p class="lead">${글(내용.한줄소개)}</p>
-    ${분야()}
-    <p class="intro">${글(내용.소개글)}</p>
-    <div class="stats">${목록(내용.숫자, n => `<div><b>${글(n.값)}</b><span>${글(n.설명)}</span></div>`)}</div>
-    <h2>연락처</h2>
-    <ul class="contact">${연락처()}</ul>
-  </aside>
+
+  <header>
+    <nav class="nav container">
+      <a href="#home" class="logo">홍길동<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">방법론</a></li>
+        <li><a href="#cv">이력</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#contact">연락처</a></li>
+        <li><button class="icon-btn" id="themeBtn" aria-label="다크 모드 전환">🌙</button></li>
+      </ul>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+    </nav>
+  </header>
+
   <main>
-    <section>
-      <h2><i>01</i>${글(내용.프로젝트제목)}</h2>
-      <div class="line">${목록(내용.프로젝트, p => `<article class="stop">
-        <div class="when">${글(p.기간)}</div>
-        <span class="tag">${글(p.구분)}</span>
-        <h3>${글(p.제목)}</h3>
-        <p>${글(p.요약)}</p>
-        ${세부표(p)}${링크(p)}
-      </article>`)}</div>
+    <!-- ===== 히어로 ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Statistics · <span class="fill">○○대학교</span></p>
+          <h1>데이터로<br><em>사회의 질문</em>에<br>답하는 통계학도</h1>
+          <p class="lead">경제, 사회, 금융 데이터를 회귀분석, 설문조사, 텍스트 지표, 다변량 기법으로 분석해 왔습니다. 결과를 얻는 데서 그치지 않고 그 결과를 어디까지 믿을 수 있는지까지 따져 봅니다.</p>
+          <div class="btns">
+            <a href="#projects" class="btn btn-primary">프로젝트 보기 →</a>
+            <a href="cv.pdf" class="btn" download>CV 다운로드</a>
+          </div>
+        </div>
+        <div class="plot reveal" aria-hidden="true">
+          <svg viewBox="0 0 300 220">
+            <line x1="30" y1="190" x2="290" y2="190" stroke="currentColor" stroke-opacity=".25"/>
+            <line x1="30" y1="10" x2="30" y2="190" stroke="currentColor" stroke-opacity=".25"/>
+            <g fill="var(--accent)" fill-opacity=".55">
+              <circle cx="50" cy="160" r="4"/><circle cx="68" cy="150" r="4"/><circle cx="80" cy="165" r="4"/>
+              <circle cx="95" cy="138" r="4"/><circle cx="110" cy="142" r="4"/><circle cx="125" cy="120" r="4"/>
+              <circle cx="140" cy="128" r="4"/><circle cx="155" cy="105" r="4"/><circle cx="170" cy="112" r="4"/>
+              <circle cx="185" cy="90" r="4"/><circle cx="200" cy="96" r="4"/><circle cx="215" cy="74" r="4"/>
+              <circle cx="230" cy="82" r="4"/><circle cx="245" cy="60" r="4"/><circle cx="262" cy="66" r="4"/>
+              <circle cx="275" cy="48" r="4"/>
+            </g>
+            <line x1="40" y1="170" x2="285" y2="45" stroke="var(--accent)" stroke-width="2.5"/>
+          </svg>
+          <p class="plot-cap">ŷ = β₀ + β₁x + ε</p>
+        </div>
+      </div>
     </section>
-    <section>
-      <h2><i>02</i>${글(내용.이력제목)}</h2>
-      <div class="line">${목록(내용.이력, r => `<div class="stop">
-        <div class="when">${글(r.기간)}</div>
-        <h3>${글(r.제목)}</h3>
-        <p class="org">${글(r.기관)}</p>
-        ${r.설명 ? `<p class="org">${글(r.설명)}</p>` : ""}
-      </div>`)}</div>
+
+    <!-- ===== 소개 ===== -->
+    <section id="about">
+      <div class="container">
+        <p class="eyebrow reveal">About</p>
+        <h2 class="reveal">통계는 좋은 질문에서 시작한다고 생각합니다</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>안녕하세요. <strong><span class="fill">○○대학교 통계학과</span></strong>에 재학 중인 홍길동입니다.</p>
+            <p>"경제력이 정말 수명을 늘리는가?", "뉴스 분위기가 개인 투자자를 움직이는가?" 같은 질문을 데이터로 검증하는 일에 흥미를 느낍니다. 그 과정에서 <strong>공개 데이터 수집, 설문 설계, 텍스트 지표 구성, SAS 다변량 분석</strong>까지 서로 다른 데이터와 방법을 직접 다뤄 보았습니다.</p>
+            <p>분석 결과만큼 <strong>모형의 가정과 한계를 솔직하게 적는 것</strong>을 중요하게 생각하며, 앞으로 <span class="fill">관심 분야</span>를 더 깊이 공부하고 싶습니다.</p>
+          </div>
+          <div class="interests reveal">
+            <div class="interest"><b>📈 계량경제 · 회귀분석</b><span>거시 지표와 사회적 결과의 관계</span></div>
+            <div class="interest"><b>🗳️ 조사방법론</b><span>설문 설계, 측정 신뢰도와 타당도</span></div>
+            <div class="interest"><b>💹 행동재무 · 텍스트 데이터</b><span>뉴스 심리와 투자자 행동</span></div>
+            <div class="interest"><b>🧩 다변량 분석</b><span>차원 축소와 군집 분석</span></div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section>
-      <h2><i>03</i>${글(내용.역량제목)}</h2>
-      <div class="groups">${목록(내용.역량, g => `<div class="group"><h3>${글(g.이름)}</h3><ul>${목록(g.항목, x => `<li>${글(x)}</li>`)}</ul></div>`)}</div>
+
+    <!-- ===== 프로젝트 ===== -->
+    <section id="projects">
+      <div class="container">
+        <p class="eyebrow reveal">Projects</p>
+        <h2 class="reveal">연구 · 분석 프로젝트</h2>
+
+        <div class="projects">
+          <!-- 1. 경제지표 → 기대수명 -->
+          <article class="project reveal">
+            <div class="p-num">01</div>
+            <div>
+              <p class="p-field">REGRESSION · ECONOMETRICS <span class="award">🏆 교내 경진대회 <span class="fill">○○상</span></span></p>
+              <h3>국가 경제 지표가 기대수명에 미치는 영향</h3>
+              <p class="question">"더 잘사는 나라일수록 오래 사는가? 그렇다면 어떤 경제 지표가 가장 중요한가?"</p>
+              <dl class="meta">
+                <dt>데이터</dt><dd><span class="fill">예: World Bank WDI, ○○개국, 20XX–20XX년</span></dd>
+                <dt>방법</dt><dd>다중회귀분석, 변수 변환(로그 GDP 등), 다중공선성 진단(VIF), 잔차 분석</dd>
+                <dt>핵심 결과</dt><dd><span class="fill">예: 1인당 GDP가 1% 늘 때 기대수명이 ○년 증가, R² = 0.○○</span></dd>
+              </dl>
+              <div class="tags"><span class="tag">다중회귀</span><span class="tag">모형 진단</span><span class="tag fill">R / Python</span></div>
+              <details>
+                <summary>자세히 보기</summary>
+                <div class="detail-body">
+                  <h4>배경</h4>
+                  <p><span class="fill">이 주제를 고른 이유를 1~2문장으로</span></p>
+                  <h4>분석 과정</h4>
+                  <ul>
+                    <li>변수 선택 기준과 전처리(결측치, 이상치 처리)</li>
+                    <li>모형 비교와 가정 검토(등분산성, 정규성)</li>
+                  </ul>
+                  <h4>한계 및 배운 점</h4>
+                  <p><span class="fill">예: 횡단면 자료라 인과관계로 해석하기 어려움. 다음에는 패널 자료나 고정효과 모형을 써 보고 싶음</span></p>
+                </div>
+              </details>
+              <div class="p-links"><a href="#">보고서 PDF →</a><a href="#">코드 →</a></div>
+            </div>
+          </article>
+
+          <!-- 2. 유학생 다양성·포용성 조사 -->
+          <article class="project reveal">
+            <div class="p-num">02</div>
+            <div>
+              <p class="p-field">SURVEY RESEARCH</p>
+              <h3>캠퍼스 내 외국인 유학생에 대한 다양성 · 포용성 인식 조사</h3>
+              <p class="question">"학생들은 유학생을 어떻게 인식하며, 그 인식은 무엇에 따라 달라지는가?"</p>
+              <dl class="meta">
+                <dt>데이터</dt><dd>직접 설계한 설문, 응답자 <span class="fill">n = ○○○명</span></dd>
+                <dt>방법</dt><dd>설문 문항 설계, 신뢰도 분석(Cronbach's α), <span class="fill">t-검정 / ANOVA / 교차분석</span></dd>
+                <dt>핵심 결과</dt><dd><span class="fill">예: 유학생과 교류 경험이 있는 집단의 포용성 점수가 유의하게 높음(p &lt; 0.05)</span></dd>
+              </dl>
+              <div class="tags"><span class="tag">설문 설계</span><span class="tag">가설검정</span><span class="tag">신뢰도 분석</span></div>
+              <details>
+                <summary>자세히 보기</summary>
+                <div class="detail-body">
+                  <h4>조사 설계</h4>
+                  <p><span class="fill">표본 추출 방식, 문항 구성(척도), 사전조사 여부</span></p>
+                  <h4>내 역할</h4>
+                  <p><span class="fill">팀 프로젝트였다면 맡은 부분을 구체적으로</span></p>
+                  <h4>한계 및 배운 점</h4>
+                  <p><span class="fill">예: 편의표본이라 일반화에 한계, 사회적 바람직성 편향 가능성</span></p>
+                </div>
+              </details>
+              <div class="p-links"><a href="#">보고서 PDF →</a><a href="#">설문지 →</a></div>
+            </div>
+          </article>
+
+          <!-- 3. 뉴스 심리 → 개인 매매 -->
+          <article class="project reveal">
+            <div class="p-num">03</div>
+            <div>
+              <p class="p-field">FINANCE · TEXT DATA</p>
+              <h3>뉴스 심리 지표가 특정 종목의 개인 투자자 매수 · 매도에 미치는 영향</h3>
+              <p class="question">"부정적인 뉴스가 쏟아지면 개인 투자자는 실제로 더 많이 파는가?"</p>
+              <dl class="meta">
+                <dt>데이터</dt><dd><span class="fill">예: ○○ 종목 뉴스 ○천 건, 투자자별 일별 매매 동향(20XX–20XX)</span></dd>
+                <dt>방법</dt><dd><span class="fill">뉴스 감성 점수 산출 → 회귀 / 시계열 분석(시차 효과 검토)</span></dd>
+                <dt>핵심 결과</dt><dd><span class="fill">예: 뉴스 심리 지수가 1 표준편차 하락하면 다음 날 개인 순매도가 ○% 증가</span></dd>
+              </dl>
+              <div class="tags"><span class="tag">감성 분석</span><span class="tag">시계열</span><span class="tag">행동재무</span></div>
+              <details>
+                <summary>자세히 보기</summary>
+                <div class="detail-body">
+                  <h4>심리 지표 구성</h4>
+                  <p><span class="fill">어떤 기준(사전, 모델 등)으로 긍정/부정을 매겼는지</span></p>
+                  <h4>분석 과정</h4>
+                  <ul>
+                    <li><span class="fill">정상성 검정, 시차 설정, 통제 변수(수익률, 거래량 등)</span></li>
+                  </ul>
+                  <h4>한계 및 배운 점</h4>
+                  <p><span class="fill">예: 단일 종목이라 일반화에 한계, 역인과 가능성(주가 → 뉴스)</span></p>
+                </div>
+              </details>
+              <div class="p-links"><a href="#">보고서 PDF →</a><a href="#">코드 →</a></div>
+            </div>
+          </article>
+
+          <!-- 4. SAS 다변량 분석 -->
+          <article class="project reveal">
+            <div class="p-num">04</div>
+            <div>
+              <p class="p-field">MULTIVARIATE ANALYSIS · SAS</p>
+              <h3><span class="fill">○○ 데이터</span>의 주성분분석과 군집분석</h3>
+              <p class="question">"많은 변수를 몇 개의 핵심 축으로 줄이고, 비슷한 대상끼리 묶을 수 있는가?"</p>
+              <dl class="meta">
+                <dt>데이터</dt><dd><span class="fill">데이터 이름, 관측치 수, 변수 수</span></dd>
+                <dt>방법</dt><dd>주성분분석(PCA), 계층적 / K-means 군집분석, <span class="fill">요인분석 등 추가 기법</span></dd>
+                <dt>핵심 결과</dt><dd><span class="fill">예: 주성분 3개로 분산의 ○○% 설명, 특성이 뚜렷한 ○개 군집 도출</span></dd>
+              </dl>
+              <div class="tags"><span class="tag">SAS</span><span class="tag">PCA</span><span class="tag">군집분석</span><span class="tag">보고서 ○○쪽</span></div>
+              <details>
+                <summary>자세히 보기</summary>
+                <div class="detail-body">
+                  <h4>보고서 구성</h4>
+                  <p><span class="fill">탐색적 분석 → PCA → 군집 → 해석의 흐름, 분량</span></p>
+                  <h4>강조할 점</h4>
+                  <p>SAS로 전체 분석을 수행하고, 결과를 비전공자도 읽을 수 있는 보고서로 정리했습니다.</p>
+                </div>
+              </details>
+              <div class="p-links"><a href="#">보고서 PDF →</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 방법론 & 도구 ===== -->
+    <section id="skills">
+      <div class="container">
+        <p class="eyebrow reveal">Methods & Tools</p>
+        <h2 class="reveal">다룰 수 있는 방법과 도구</h2>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3>📐 통계 방법론</h3>
+            <div class="tags">
+              <span class="tag">회귀분석</span><span class="tag">가설검정</span><span class="tag">ANOVA</span>
+              <span class="tag">시계열</span><span class="tag">PCA</span><span class="tag">군집분석</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>💻 프로그래밍</h3>
+            <div class="tags">
+              <span class="tag">SAS</span><span class="tag fill">R</span><span class="tag fill">Python</span><span class="tag fill">SQL</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>📝 조사 · 커뮤니케이션</h3>
+            <div class="tags">
+              <span class="tag">설문 설계</span><span class="tag">분석 보고서 작성</span>
+              <span class="tag">데이터 시각화</span><span class="tag fill">LaTeX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 이력 (수상·자격 / 학력·경험) ===== -->
+    <section id="cv">
+      <div class="container">
+        <p class="eyebrow reveal">CV</p>
+        <h2 class="reveal">이력</h2>
+        <div class="two-col">
+          <div class="reveal">
+            <h3 class="list-title">🏆 수상 · 자격</h3>
+            <div class="item">
+              <div class="item-top"><b><span class="fill">○○대학교 ○○ 경진대회 ○○상</span></b><span class="date">20XX.XX</span></div>
+              <p>국가 경제 지표가 기대수명에 미치는 영향을 회귀분석으로 분석 (<a href="#projects" style="color:var(--accent)">프로젝트 01</a>)</p>
+            </div>
+            <div class="item">
+              <div class="item-top"><b>정보처리산업기사</b><span class="date"><span class="fill">20XX.XX</span></span></div>
+              <p>한국산업인력공단 · 데이터베이스, 프로그래밍 기초</p>
+            </div>
+            <div class="item">
+              <div class="item-top"><b><span class="fill">어학 성적 (TOEIC / TOEFL 등)</span></b><span class="date">20XX.XX</span></div>
+              <p><span class="fill">점수</span></p>
+            </div>
+          </div>
+          <div class="reveal">
+            <h3 class="list-title">🎓 학력 · 경험</h3>
+            <div class="item">
+              <div class="item-top"><b><span class="fill">○○대학교 통계학과</span></b><span class="date">20XX — 현재</span></div>
+              <p>주요 수강: <span class="fill">회귀분석, 수리통계, 다변량분석, 표본조사론 …</span></p>
+            </div>
+            <div class="item">
+              <div class="item-top"><b><span class="fill">경험 이름 (예: ○○ 근무)</span></b><span class="date">20XX.XX — 20XX.XX</span></div>
+              <p><span class="fill">맡은 일과, 그 경험에서 얻은 역량(책임감, 협업 등) 한 줄</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GitHub 저장소 (자동으로 불러옴) ===== -->
+    <section id="github">
+      <div class="container">
+        <div class="gh-head reveal">
+          <div>
+            <p class="eyebrow">GitHub</p>
+            <h2>코드 저장소</h2>
+          </div>
+          <a class="btn" id="ghProfile" href="#" target="_blank" rel="noopener">GitHub 프로필 →</a>
+        </div>
+        <div class="repo-grid" id="repoGrid">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 연락처 ===== -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>연구와 분석에 관한 이야기, 언제든 환영합니다</h2>
+          <p>프로젝트에 대한 질문이나 함께 일할 기회가 있다면 연락 주세요.</p>
+          <a href="mailto:hello@example.com" class="btn btn-primary">✉️ <span class="fill">hello@example.com</span></a>
+          <div class="socials">
+            <a href="https://github.com/" class="btn" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="cv.pdf" class="btn" download>CV</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-</div>`;
-</script>
+
+  <footer>
+    <div class="container">© <span id="year"></span> 홍길동. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* =========================================================
+       GitHub 저장소 불러오기 — 아래 설정만 바꾸면 됩니다
+       ========================================================= */
+    const GITHUB_CONFIG = {
+      username: 'your-github-id',   // ← 본인 GitHub 아이디
+      max: 6,                       // 보여줄 저장소 개수
+      include: [],                  // 특정 저장소만 보이려면: ['life-expectancy-regression', 'news-sentiment']
+      exclude: ['your-github-id.github.io'], // 숨길 저장소 이름
+      hideForks: true               // 포크한 저장소 숨기기
+    };
+
+    const LANG_COLORS = {
+      R: '#198CE7', Python: '#3572A5', SAS: '#B34936', 'Jupyter Notebook': '#DA5B0B',
+      SQL: '#e38c00', HTML: '#e34c26', JavaScript: '#f1e05a', TeX: '#3D6117', Stata: '#1a5f91'
+    };
+
+    async function loadRepos() {
+      const grid = document.getElementById('repoGrid');
+      const { username, max, include, exclude, hideForks } = GITHUB_CONFIG;
+      document.getElementById('ghProfile').href = `https://github.com/${username}`;
+
+      const showMsg = (msg) => { grid.innerHTML = ''; const p = document.createElement('p'); p.className = 'gh-status'; p.textContent = msg; grid.appendChild(p); };
+
+      // 1시간 캐시: GitHub API는 로그인 없이 시간당 60회까지만 허용
+      const cacheKey = 'gh-repos-' + username;
+      let repos = null;
+      try {
+        const c = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (c && Date.now() - c.t < 3600000) repos = c.data;
+      } catch (e) {}
+
+      if (!repos) {
+        try {
+          const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`);
+          if (res.status === 404) return showMsg('GitHub 아이디를 찾을 수 없습니다. GITHUB_CONFIG.username을 확인하세요.');
+          if (res.status === 403) return showMsg('잠시 후 다시 시도해 주세요. (GitHub API 요청 한도 초과)');
+          if (!res.ok) throw new Error(res.status);
+          repos = await res.json();
+          try { localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), data: repos })); } catch (e) {}
+        } catch (e) {
+          return showMsg('저장소를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+        }
+      }
+
+      let list = repos.filter(r => !(hideForks && r.fork) && !exclude.includes(r.name));
+      if (include.length) list = include.map(n => list.find(r => r.name === n)).filter(Boolean);
+      list = list.slice(0, max);
+      if (!list.length) return showMsg('공개 저장소가 아직 없습니다.');
+
+      grid.innerHTML = '';
+      list.forEach(r => {
+        const a = document.createElement('a');
+        a.className = 'repo'; a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+
+        const name = document.createElement('div');
+        name.className = 'repo-name'; name.textContent = '📁 ' + r.name;
+
+        const desc = document.createElement('div');
+        desc.className = 'repo-desc'; desc.textContent = r.description || '설명이 없습니다.';
+
+        const meta = document.createElement('div');
+        meta.className = 'repo-meta';
+        if (r.language) {
+          const lang = document.createElement('span');
+          const dot = document.createElement('span');
+          dot.className = 'lang-dot'; dot.style.background = LANG_COLORS[r.language] || '#999';
+          lang.append(dot, r.language); meta.appendChild(lang);
+        }
+        const star = document.createElement('span'); star.textContent = '★ ' + r.stargazers_count;
+        const upd = document.createElement('span');
+        upd.textContent = '업데이트 ' + new Date(r.pushed_at).toLocaleDateString('ko-KR');
+        meta.append(star, upd);
+
+        a.append(name, desc, meta);
+        grid.appendChild(a);
+      });
+    }
+    loadRepos();
+
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const setTheme = (t) => {
+      root.dataset.theme = t;
+      themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('theme', t); } catch (e) {}
+    };
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    const navLinks = document.getElementById('navLinks');
+    document.getElementById('menuBtn').addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const links = [...navLinks.querySelectorAll('a')];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section').forEach(s => spy.observe(s));
+  </script>
 </body>
 </html>
